@@ -1,0 +1,1990 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --red: #c0392b;
+        --red-dark: #922b21;
+        --red-light: #fadbd8;
+        --red-mid: #e74c3c;
+        --cream: #fdf6f0;
+        --white: #fff;
+        --dark: #1a0a08;
+        --gray: #6b6560;
+        --light-gray: #f5f0ee;
+        --card-bg: #fff;
+        --border: #eae0dc;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(253, 246, 240, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--red-dark);
+      }
+      .logo-drop {
+        width: 32px;
+        height: 32px;
+        background: var(--red);
+        border-radius: 50% 50% 40% 40%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 900;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .nav-links a {
+        color: var(--gray);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--red);
+      }
+      .nav-btn {
+        background: var(--red);
+        color: #fff;
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .nav-btn:hover {
+        background: var(--red-dark);
+      }
+
+      /* SECTIONS */
+      section {
+        min-height: 100vh;
+        padding: 80px 0 60px;
+      }
+
+      /* HERO */
+      #hero {
+        background: linear-gradient(
+          135deg,
+          #1a0a08 0%,
+          #922b21 60%,
+          #c0392b 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        min-height: 100vh;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.07;
+        background: #fff;
+      }
+      .c1 {
+        width: 500px;
+        height: 500px;
+        top: -100px;
+        right: -100px;
+      }
+      .c2 {
+        width: 300px;
+        height: 300px;
+        bottom: -80px;
+        left: -80px;
+      }
+      .c3 {
+        width: 200px;
+        height: 200px;
+        top: 30%;
+        left: 10%;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 750px;
+        padding: 2rem;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        padding: 0.35rem 1rem;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.05em;
+      }
+      .hero-h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 1.25rem;
+      }
+      .hero-h1 span {
+        color: #fadbd8;
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.75);
+        margin-bottom: 2.5rem;
+        line-height: 1.7;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: #fff;
+        color: var(--red-dark);
+        padding: 0.8rem 2rem;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: #fff;
+        padding: 0.8rem 2rem;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .btn-ghost:hover {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .stats-bar {
+        display: flex;
+        gap: 3rem;
+        justify-content: center;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .stat-lbl {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 0.2rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      /* TAB NAV */
+      .tab-nav {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        padding: 2rem 1rem 0;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        background: none;
+        border: none;
+        padding: 0.65rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--gray);
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .tab-btn.active {
+        color: var(--red);
+        border-bottom-color: var(--red);
+        font-weight: 600;
+      }
+      .tab-content {
+        display: none;
+        padding: 2rem;
+      }
+      .tab-content.active {
+        display: block;
+      }
+
+      /* BLOOD TYPES GRID */
+      .blood-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 1rem;
+        max-width: 900px;
+        margin: 2rem auto;
+      }
+      .blood-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.25rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.25s;
+        position: relative;
+        overflow: hidden;
+      }
+      .blood-card:hover,
+      .blood-card.selected {
+        border-color: var(--red);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(192, 57, 43, 0.15);
+      }
+      .blood-card.selected {
+        background: var(--red-light);
+      }
+      .blood-type {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--red);
+      }
+      .blood-units {
+        font-size: 0.85rem;
+        color: var(--gray);
+        margin-top: 0.3rem;
+      }
+      .blood-bar {
+        height: 4px;
+        background: var(--light-gray);
+        border-radius: 2px;
+        margin-top: 0.75rem;
+        overflow: hidden;
+      }
+      .blood-bar-fill {
+        height: 100%;
+        background: var(--red);
+        border-radius: 2px;
+        transition: width 0.8s ease;
+      }
+      .status-badge {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .status-ok {
+        background: #d5f5e3;
+        color: #1e8449;
+      }
+      .status-low {
+        background: #fdebd0;
+        color: #d35400;
+      }
+      .status-crit {
+        background: #fadbd8;
+        color: #c0392b;
+      }
+
+      /* SECTION TITLES */
+      .section-wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .section-sub {
+        color: var(--gray);
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+      }
+      .accent {
+        color: var(--red);
+      }
+
+      /* DASHBOARD */
+      #dashboard {
+        background: var(--light-gray);
+      }
+      .dash-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        flex-wrap: gap;
+      }
+      .role-selector {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .role-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        color: var(--gray);
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .role-btn.active {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .metric {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.25rem;
+      }
+      .metric-val {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark);
+      }
+      .metric-lbl {
+        font-size: 0.78rem;
+        color: var(--gray);
+        margin-top: 0.2rem;
+      }
+      .metric-trend {
+        font-size: 0.75rem;
+        color: #1e8449;
+        margin-top: 0.4rem;
+        font-weight: 600;
+      }
+      .metric-trend.down {
+        color: #c0392b;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      @media (max-width: 600px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem;
+      }
+      .card-title {
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+      .request-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .request-item:last-child {
+        border-bottom: none;
+      }
+      .req-blood {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--red-light);
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
+      .req-info {
+        flex: 1;
+        margin-left: 0.75rem;
+      }
+      .req-name {
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .req-detail {
+        font-size: 0.75rem;
+        color: var(--gray);
+        margin-top: 0.1rem;
+      }
+      .req-status {
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+      }
+      .s-pending {
+        background: #fef9e7;
+        color: #d4ac0d;
+      }
+      .s-approved {
+        background: #d5f5e3;
+        color: #1e8449;
+      }
+      .s-urgent {
+        background: #fadbd8;
+        color: #c0392b;
+      }
+      .mini-chart {
+        margin-top: 0.5rem;
+      }
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .bar-label {
+        width: 40px;
+        font-size: 0.72rem;
+        color: var(--gray);
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .bar-track {
+        flex: 1;
+        height: 8px;
+        background: var(--light-gray);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-left: 0.5rem;
+      }
+      .bar-fill {
+        height: 100%;
+        background: var(--red);
+        border-radius: 4px;
+        transition: width 1s ease;
+      }
+      .bar-val {
+        width: 35px;
+        font-size: 0.72rem;
+        color: var(--gray);
+        text-align: right;
+        flex-shrink: 0;
+        margin-left: 0.5rem;
+      }
+      .activity-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 0.5rem 0;
+      }
+      .act-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        margin-top: 0.35rem;
+        flex-shrink: 0;
+      }
+      .act-text {
+        font-size: 0.825rem;
+        color: var(--dark);
+      }
+      .act-time {
+        font-size: 0.72rem;
+        color: var(--gray);
+        margin-top: 0.1rem;
+      }
+
+      /* DONOR FORM */
+      #donate {
+        background: var(--white);
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      @media (max-width: 600px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .form-group.full {
+        grid-column: 1/-1;
+      }
+      label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--gray);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      input,
+      select,
+      textarea {
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-family: "DM Sans", sans-serif;
+        background: var(--card-bg);
+        color: var(--dark);
+        transition: border-color 0.2s;
+        outline: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--red);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+      .form-submit {
+        background: var(--red);
+        color: #fff;
+        padding: 0.8rem 2.5rem;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        border: none;
+        cursor: pointer;
+        margin-top: 1rem;
+        grid-column: 1/-1;
+        font-family: "DM Sans", sans-serif;
+        transition: background 0.2s;
+      }
+      .form-submit:hover {
+        background: var(--red-dark);
+      }
+      .blood-group-sel {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+        grid-column: 1/-1;
+      }
+      .bg-opt {
+        padding: 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+      }
+      .bg-opt.sel {
+        background: var(--red);
+        color: #fff;
+        border-color: var(--red);
+      }
+      .bg-opt:hover:not(.sel) {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .eligibility-box {
+        background: var(--red-light);
+        border: 1px solid #f1948a;
+        border-radius: 14px;
+        padding: 1.25rem;
+        margin-top: 1.5rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        display: none;
+      }
+      .eligibility-box.show {
+        display: block;
+      }
+      .elig-title {
+        font-weight: 600;
+        color: var(--red-dark);
+        margin-bottom: 0.5rem;
+      }
+      .elig-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        margin-bottom: 0.35rem;
+        color: var(--dark);
+      }
+      .check {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #1e8449;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        flex-shrink: 0;
+      }
+      .cross {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        flex-shrink: 0;
+      }
+
+      /* PROCESS */
+      #process {
+        background: var(--dark);
+      }
+      #process .section-title {
+        color: #fff;
+      }
+      #process .section-sub {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .steps {
+        display: flex;
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        position: relative;
+      }
+      .step {
+        flex: 1;
+        min-width: 140px;
+        max-width: 200px;
+        text-align: center;
+        padding: 1.5rem 1rem;
+        position: relative;
+      }
+      .step-num {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 auto 1rem;
+      }
+      .step-title {
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #fff;
+        margin-bottom: 0.35rem;
+      }
+      .step-desc {
+        font-size: 0.775rem;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.5;
+      }
+      .step-line {
+        position: absolute;
+        top: 39px;
+        right: -50%;
+        width: 100%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* BLOOD TYPES INFO */
+      #bloodtypes {
+        background: var(--cream);
+      }
+      .bt-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .bt-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.25rem;
+      }
+      .bt-type {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--red);
+        display: inline-block;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--red-light);
+        text-align: center;
+        line-height: 56px;
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+      }
+      .bt-name {
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+      }
+      .bt-give {
+        font-size: 0.78rem;
+        color: var(--gray);
+      }
+      .bt-give span {
+        font-weight: 600;
+        color: var(--dark);
+      }
+      .compat-dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-top: 0.5rem;
+      }
+      .cdot {
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        background: var(--red-light);
+        color: var(--red-dark);
+      }
+
+      /* SUCCESS STORIES */
+      #stories {
+        background: var(--red-dark);
+      }
+      .stories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.25rem;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .story-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 1.5rem;
+      }
+      .story-text {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.7;
+        font-style: italic;
+        margin-bottom: 1rem;
+      }
+      .story-author {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--red-light);
+        color: var(--red-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
+      .author-name {
+        font-size: 0.825rem;
+        font-weight: 600;
+        color: #fff;
+        margin-left: 0.75rem;
+      }
+      .author-role {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 0.1rem;
+      }
+      #stories .section-title {
+        color: #fff;
+        text-align: center;
+      }
+      #stories .section-sub {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      /* FAQ */
+      #faq {
+        background: var(--white);
+      }
+      .faq-list {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--border);
+      }
+      .faq-q {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.35s ease,
+          padding 0.35s ease;
+        color: var(--gray);
+        font-size: 0.875rem;
+        line-height: 1.7;
+      }
+      .faq-a.open {
+        max-height: 200px;
+        padding-bottom: 1rem;
+      }
+      .faq-icon {
+        font-size: 1.2rem;
+        color: var(--red);
+        transition: transform 0.3s;
+        flex-shrink: 0;
+      }
+      .faq-icon.open {
+        transform: rotate(45deg);
+      }
+
+      /* CONTACT */
+      #contact {
+        background: var(--light-gray);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+        align-items: start;
+      }
+      @media (max-width: 650px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      .info-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--red-light);
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .info-label {
+        font-size: 0.78rem;
+        color: var(--gray);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .info-val {
+        font-size: 0.9rem;
+        color: var(--dark);
+        font-weight: 500;
+        margin-top: 0.2rem;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--dark);
+        padding: 2.5rem 2rem;
+        text-align: center;
+      }
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--red);
+        margin-bottom: 0.75rem;
+      }
+      .footer-text {
+        font-size: 0.825rem;
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--dark);
+        color: #fff;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.3s;
+        z-index: 999;
+        border-left: 4px solid var(--red);
+      }
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        animation: bounce 2s infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(8px);
+        }
+      }
+      .scroll-indicator span {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .scroll-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <div class="logo-drop">♥</div>
+        VitalBlood
+      </div>
+      <div class="nav-links">
+        <a href="#hero" onclick="scrollTo('hero')">Home</a>
+        <a href="#inventory" onclick="scrollTo('inventory')">Inventory</a>
+        <a href="#donate" onclick="scrollTo('donate')">Donate</a>
+        <a href="#dashboard" onclick="scrollTo('dashboard')">Dashboard</a>
+        <a href="#faq" onclick="scrollTo('faq')">FAQ</a>
+      </div>
+      <button
+        class="nav-btn"
+        onclick="showToast('Registration flow opening...')"
+      >
+        Sign Up
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">🏥 Trusted by 200+ Hospitals Nationwide</div>
+        <h1 class="hero-h1">Every Drop <span>Saves</span><br />a Life</h1>
+        <p class="hero-sub">
+          India's most advanced blood bank management platform — connecting
+          donors, hospitals, and blood banks in real-time to ensure no patient
+          waits for life-saving blood.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="scrollTo('donate')">
+            Donate Blood Now
+          </button>
+          <button class="btn-ghost" onclick="scrollTo('inventory')">
+            Check Availability
+          </button>
+        </div>
+        <div class="stats-bar">
+          <div class="stat">
+            <div class="stat-num" id="ctr-donors">0</div>
+            <div class="stat-lbl">Registered Donors</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="ctr-lives">0</div>
+            <div class="stat-lbl">Lives Saved</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="ctr-banks">0</div>
+            <div class="stat-lbl">Blood Banks</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="ctr-units">0</div>
+            <div class="stat-lbl">Units This Month</div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-dot"></div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section
+      id="inventory"
+      style="background: var(--cream); min-height: auto; padding: 80px 0"
+    >
+      <div class="section-wrap">
+        <h2 class="section-title">
+          Live Blood <span class="accent">Inventory</span>
+        </h2>
+        <p class="section-sub">
+          Real-time stock levels across all registered blood banks. Click a
+          blood type for details.
+        </p>
+        <div class="blood-grid" id="bloodGrid"></div>
+        <div
+          id="inventoryDetail"
+          style="
+            display: none;
+            max-width: 900px;
+            margin: 1.5rem auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+          "
+        >
+          <div class="card-title" id="detailTitle">Blood Type Details</div>
+          <div id="detailContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" style="min-height: auto; padding: 80px 0">
+      <div class="section-wrap">
+        <h2 class="section-title">
+          <span class="accent">Role</span> Dashboards
+        </h2>
+        <p class="section-sub">
+          Switch roles to see each user's personalised view.
+        </p>
+        <div class="role-selector" style="margin-bottom: 1.5rem">
+          <button class="role-btn active" onclick="setRole('admin')">
+            Admin
+          </button>
+          <button class="role-btn" onclick="setRole('donor')">Donor</button>
+          <button class="role-btn" onclick="setRole('hospital')">
+            Hospital
+          </button>
+          <button class="role-btn" onclick="setRole('staff')">Staff</button>
+        </div>
+        <div id="dashContent"></div>
+      </div>
+    </section>
+
+    <!-- DONATE FORM -->
+    <section id="donate" style="min-height: auto; padding: 80px 0">
+      <div class="section-wrap">
+        <h2 class="section-title">Donate <span class="accent">Blood</span></h2>
+        <p class="section-sub">
+          Fill in your details to register a blood donation. Takes less than 2
+          minutes.
+        </p>
+        <div class="form-grid" id="donateForm">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Rahul Sharma" id="fname" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="text" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="rahul@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label><input type="date" />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Donation Date</label><input type="date" />
+          </div>
+          <div class="form-group full">
+            <label>Select Blood Group</label>
+            <div class="blood-group-sel" id="bgSel">
+              <div class="bg-opt" onclick="selBG(this)">A+</div>
+              <div class="bg-opt" onclick="selBG(this)">A-</div>
+              <div class="bg-opt" onclick="selBG(this)">B+</div>
+              <div class="bg-opt" onclick="selBG(this)">B-</div>
+              <div class="bg-opt" onclick="selBG(this)">O+</div>
+              <div class="bg-opt" onclick="selBG(this)">O-</div>
+              <div class="bg-opt" onclick="selBG(this)">AB+</div>
+              <div class="bg-opt" onclick="selBG(this)">AB-</div>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Donation Location / Blood Bank</label>
+            <select>
+              <option>Apollo Blood Bank, Bangalore</option>
+              <option>Manipal Blood Bank, Bangalore</option>
+              <option>NIMHANS Blood Bank</option>
+              <option>Victoria Hospital Blood Bank</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Health Notes (optional)</label>
+            <textarea
+              placeholder="Any recent illness, medications, or relevant health info..."
+            ></textarea>
+          </div>
+          <button class="form-submit" onclick="submitDonate()">
+            Check Eligibility & Register
+          </button>
+        </div>
+        <div class="eligibility-box" id="eligBox">
+          <div class="elig-title">✓ Eligibility Check Complete</div>
+          <div class="elig-item">
+            <span class="check">✓</span> Age: Eligible (18–65 years)
+          </div>
+          <div class="elig-item">
+            <span class="check">✓</span> Weight: Over 50kg minimum
+          </div>
+          <div class="elig-item">
+            <span class="check">✓</span> Last donation: More than 56 days ago
+          </div>
+          <div class="elig-item">
+            <span class="cross">✗</span> Please ensure you are well-rested and
+            hydrated before donation
+          </div>
+          <button
+            class="nav-btn"
+            style="margin-top: 1rem"
+            onclick="
+              showToast(
+                'Donation registered! Certificate will be emailed to you.',
+              )
+            "
+          >
+            Confirm Donation →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" style="min-height: auto; padding: 80px 0">
+      <div class="section-wrap">
+        <h2 class="section-title">
+          How Donation <span style="color: var(--red-light)">Works</span>
+        </h2>
+        <p class="section-sub">
+          Simple 5-step process from registration to saving a life.
+        </p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-title">Register</div>
+            <div class="step-desc">Create your donor profile in minutes</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-title">Check Eligibility</div>
+            <div class="step-desc">Automated health criteria check</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-title">Book Appointment</div>
+            <div class="step-desc">Schedule at nearest blood bank</div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-title">Donate</div>
+            <div class="step-desc">Safe, guided donation (10–15 min)</div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-title">Save Lives</div>
+            <div class="step-desc">
+              Receive your certificate & impact report
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOOD TYPES INFO -->
+    <section id="bloodtypes" style="min-height: auto; padding: 80px 0">
+      <div class="section-wrap">
+        <h2 class="section-title">
+          Blood Type <span class="accent">Compatibility</span>
+        </h2>
+        <p class="section-sub">
+          Understand which blood types can donate to and receive from others.
+        </p>
+        <div class="bt-grid" id="btGrid"></div>
+      </div>
+    </section>
+
+    <!-- SUCCESS STORIES -->
+    <section id="stories" style="min-height: auto; padding: 80px 0">
+      <div class="section-wrap">
+        <h2 class="section-title" style="text-align: center">
+          Stories That <span style="color: var(--red-light)">Inspire</span>
+        </h2>
+        <p class="section-sub">Real people, real impact.</p>
+        <div class="stories-grid">
+          <div class="story-card">
+            <div class="story-text">
+              "The VitalBlood platform connected me with a compatible donor
+              within 2 hours during my father's emergency surgery. It literally
+              saved his life."
+            </div>
+            <div class="story-author">
+              <div class="avatar" style="margin-left: 0">PK</div>
+              <div>
+                <div class="author-name">Priya Krishnan</div>
+                <div class="author-role">Bangalore, Family of Patient</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-text">
+              "I've donated 14 times now. The app tracks my eligibility dates
+              automatically and sends reminders. It makes the whole process
+              seamless."
+            </div>
+            <div class="story-author">
+              <div class="avatar" style="margin-left: 0">AM</div>
+              <div>
+                <div class="author-name">Arjun Mehta</div>
+                <div class="author-role">Regular Donor, Mumbai</div>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-text">
+              "As a hospital admin, the real-time inventory visibility has
+              eliminated emergency shortages. We can request and receive blood
+              3× faster than before."
+            </div>
+            <div class="story-author">
+              <div class="avatar" style="margin-left: 0">SR</div>
+              <div>
+                <div class="author-name">Dr. Sunita Rao</div>
+                <div class="author-role">Blood Bank Director, Apollo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="min-height: auto; padding: 80px 0">
+      <div class="section-wrap">
+        <h2 class="section-title">
+          Frequently Asked <span class="accent">Questions</span>
+        </h2>
+        <p class="section-sub">
+          Everything you need to know about donating blood.
+        </p>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="min-height: auto; padding: 80px 0">
+      <div class="section-wrap">
+        <h2 class="section-title">Get in <span class="accent">Touch</span></h2>
+        <p class="section-sub">
+          Have questions or need emergency blood? Reach us 24/7.
+        </p>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div>
+                <div class="info-label">Emergency Hotline</div>
+                <div class="info-val">1800-VITAL-BLOOD (24/7)</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📧</div>
+              <div>
+                <div class="info-label">Email</div>
+                <div class="info-val">help@vitalblood.in</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div>
+                <div class="info-label">Head Office</div>
+                <div class="info-val">12 MG Road, Bangalore 560001</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">🕐</div>
+              <div>
+                <div class="info-label">Office Hours</div>
+                <div class="info-val">Mon–Sat, 8 AM – 8 PM IST</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom: 1rem">
+              Send a Message
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem">
+              <input type="text" placeholder="Your Name" />
+              <input type="email" placeholder="Email Address" />
+              <select>
+                <option>General Inquiry</option>
+                <option>Emergency Blood Request</option>
+                <option>Hospital Registration</option>
+                <option>Donor Support</option>
+              </select>
+              <textarea
+                placeholder="Your message..."
+                style="min-height: 100px"
+              ></textarea>
+              <button
+                class="nav-btn"
+                style="align-self: flex-start; padding: 0.7rem 2rem"
+                onclick="showToast('Message sent! We'll respond within 2 hours.')"
+              >
+                Send Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">♥ VitalBlood</div>
+      <div class="footer-text">
+        © 2025 VitalBlood Management System · Built with MERN Stack · Saving
+        lives across India
+      </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // Counter animation
+      function animateCounter(id, target, suffix = "") {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let val = 0;
+        const step = Math.ceil(target / 60);
+        const t = setInterval(() => {
+          val = Math.min(val + step, target);
+          el.textContent = val.toLocaleString() + (suffix || "");
+          if (val >= target) clearInterval(t);
+        }, 30);
+      }
+      setTimeout(() => {
+        animateCounter("ctr-donors", 12847);
+        animateCounter("ctr-lives", 3241);
+        animateCounter("ctr-banks", 47);
+        animateCounter("ctr-units", 1892);
+      }, 500);
+
+      // Scroll helper
+      function scrollTo(id) {
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Toast
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3500);
+      }
+
+      // Blood inventory data
+      const inventory = [
+        { type: "A+", units: 245, max: 300, status: "ok" },
+        { type: "A-", units: 42, max: 150, status: "low" },
+        { type: "B+", units: 178, max: 300, status: "ok" },
+        { type: "B-", units: 18, max: 120, status: "crit" },
+        { type: "O+", units: 312, max: 400, status: "ok" },
+        { type: "O-", units: 35, max: 200, status: "low" },
+        { type: "AB+", units: 89, max: 200, status: "ok" },
+        { type: "AB-", units: 12, max: 100, status: "crit" },
+      ];
+
+      const statusLabel = {
+        ok: "Adequate",
+        low: "Low Stock",
+        crit: "Critical",
+      };
+
+      function renderInventory() {
+        const g = document.getElementById("bloodGrid");
+        g.innerHTML = inventory
+          .map(
+            (b, i) => `
+    <div class="blood-card" onclick="showDetail(${i})">
+      <span class="status-badge status-${b.status}">${statusLabel[b.status]}</span>
+      <div class="blood-type">${b.type}</div>
+      <div class="blood-units">${b.units} / ${b.max} units</div>
+      <div class="blood-bar"><div class="blood-bar-fill" style="width:${Math.round((b.units / b.max) * 100)}%"></div></div>
+    </div>`,
+          )
+          .join("");
+        setTimeout(() => {
+          g.querySelectorAll(".blood-bar-fill").forEach(
+            (el) => (el.style.width = el.style.width),
+          );
+        }, 100);
+      }
+
+      function showDetail(i) {
+        document
+          .querySelectorAll(".blood-card")
+          .forEach((c, j) => c.classList.toggle("selected", j === i));
+        const b = inventory[i];
+        const pct = Math.round((b.units / b.max) * 100);
+        document.getElementById("detailTitle").textContent =
+          `Blood Type ${b.type} — ${statusLabel[b.status]}`;
+        document.getElementById("detailContent").innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;margin-bottom:1rem">
+      <div style="background:var(--light-gray);border-radius:10px;padding:1rem;text-align:center">
+        <div style="font-size:1.6rem;font-weight:700;color:var(--red)">${b.units}</div>
+        <div style="font-size:.75rem;color:var(--gray)">Available Units</div>
+      </div>
+      <div style="background:var(--light-gray);border-radius:10px;padding:1rem;text-align:center">
+        <div style="font-size:1.6rem;font-weight:700;color:var(--dark)">${pct}%</div>
+        <div style="font-size:.75rem;color:var(--gray)">Capacity Used</div>
+      </div>
+      <div style="background:var(--light-gray);border-radius:10px;padding:1rem;text-align:center">
+        <div style="font-size:1.6rem;font-weight:700;color:var(--dark)">${b.max - b.units}</div>
+        <div style="font-size:.75rem;color:var(--gray)">Units Needed</div>
+      </div>
+    </div>
+    ${b.status === "crit" ? '<div style="background:#FADBD8;border:1px solid #E74C3C;border-radius:10px;padding:.75rem 1rem;font-size:.875rem;color:#922B21;font-weight:500">⚠️ Critical shortage — donors urgently needed for ' + b.type + " blood type</div>" : ""}
+    <button class="nav-btn" style="margin-top:1rem" onclick="scrollTo('donate');showToast('Selected '+inventory[${i}].type+' as donation type')">Donate ${b.type} →</button>
+  `;
+        document.getElementById("inventoryDetail").style.display = "block";
+      }
+
+      renderInventory();
+
+      // Dashboard
+      const roles = {
+        admin: {
+          metrics: [
+            { val: "12,847", lbl: "Total Donors", trend: "+8% this month" },
+            { val: "247", lbl: "Hospitals", trend: "+3 this week" },
+            { val: "47", lbl: "Blood Banks", trend: "" },
+            { val: "1,892", lbl: "Units Donated", trend: "+12% vs last month" },
+            { val: "143", lbl: "Pending Requests", trend: "" },
+            { val: "98.2%", lbl: "Fulfillment Rate", trend: "+0.4%" },
+          ],
+          requests: [
+            {
+              bg: "O-",
+              name: "NIMHANS Hospital",
+              detail: "Emergency – 4 units urgently needed",
+              status: "urgent",
+            },
+            {
+              bg: "B+",
+              name: "Manipal Hospital",
+              detail: "Surgery scheduled tomorrow, 2 units",
+              status: "pending",
+            },
+            {
+              bg: "A+",
+              name: "Apollo Hospital",
+              detail: "3 units requested for blood drive",
+              status: "approved",
+            },
+            {
+              bg: "AB-",
+              name: "Victoria Hospital",
+              detail: "Rare type request – 1 unit",
+              status: "urgent",
+            },
+          ],
+          chartData: [
+            { l: "Jan", v: 78 },
+            { l: "Feb", v: 82 },
+            { l: "Mar", v: 95 },
+            { l: "Apr", v: 88 },
+            { l: "May", v: 112 },
+            { l: "Jun", v: 125 },
+          ],
+          activity: [
+            { text: "New donor Ananya S. registered (O+)", time: "2 min ago" },
+            {
+              text: "Apollo Hospital request approved (B+, 3 units)",
+              time: "18 min ago",
+            },
+            { text: "Low stock alert: AB- at 12 units", time: "1 hr ago" },
+            { text: "Monthly report generated", time: "3 hrs ago" },
+          ],
+        },
+        donor: {
+          metrics: [
+            { val: "7", lbl: "Total Donations", trend: "+1 this year" },
+            { val: "O+", lbl: "Blood Group", trend: "" },
+            { val: "21", lbl: "Days to Eligibility", trend: "" },
+            { val: "350", lbl: "Impact Points", trend: "+50 last donation" },
+          ],
+          requests: [
+            {
+              bg: "O+",
+              name: "Donation #7 – Apollo",
+              detail: "Completed on 1 May 2025",
+              status: "approved",
+            },
+            {
+              bg: "O+",
+              name: "Donation #6 – Manipal",
+              detail: "Completed on 5 Mar 2025",
+              status: "approved",
+            },
+          ],
+          chartData: [
+            { l: "2023", v: 2 },
+            { l: "2024", v: 3 },
+            { l: "2025", v: 2 },
+          ],
+          activity: [
+            {
+              text: "Donation certificate emailed for donation #7",
+              time: "3 days ago",
+            },
+            {
+              text: "Eligibility reminder: next donation in 21 days",
+              time: "1 week ago",
+            },
+          ],
+        },
+        hospital: {
+          metrics: [
+            { val: "38", lbl: "Total Requests", trend: "+4 this month" },
+            { val: "12", lbl: "Pending", trend: "" },
+            { val: "96%", lbl: "Fulfillment Rate", trend: "+1.2%" },
+            { val: "5", lbl: "Active Emergencies", trend: "" },
+          ],
+          requests: [
+            {
+              bg: "O-",
+              name: "Emergency Surgery Ward",
+              detail: "4 units O- urgently",
+              status: "urgent",
+            },
+            {
+              bg: "A+",
+              name: "Maternity Ward",
+              detail: "2 units A+ scheduled",
+              status: "pending",
+            },
+            {
+              bg: "B+",
+              name: "Oncology Dept",
+              detail: "Recurring monthly request",
+              status: "approved",
+            },
+          ],
+          chartData: [
+            { l: "Jan", v: 8 },
+            { l: "Feb", v: 11 },
+            { l: "Mar", v: 9 },
+            { l: "Apr", v: 14 },
+            { l: "May", v: 12 },
+          ],
+          activity: [
+            {
+              text: "Request #38 submitted for O- (4 units)",
+              time: "Just now",
+            },
+            { text: "Request #36 fulfilled – A+ delivered", time: "2 hrs ago" },
+          ],
+        },
+        staff: {
+          metrics: [
+            { val: "89", lbl: "Donations Today", trend: "" },
+            { val: "23", lbl: "Pending Approvals", trend: "" },
+            { val: "156", lbl: "Requests This Week", trend: "+12%" },
+            { val: "3", lbl: "Low Stock Alerts", trend: "" },
+          ],
+          requests: [
+            {
+              bg: "B-",
+              name: "Donation by Vikram R.",
+              detail: "Awaiting lab verification",
+              status: "pending",
+            },
+            {
+              bg: "O-",
+              name: "Stock replenishment",
+              detail: "Critical – order from partner bank",
+              status: "urgent",
+            },
+            {
+              bg: "A-",
+              name: "Donation by Meena D.",
+              detail: "Processing",
+              status: "pending",
+            },
+          ],
+          chartData: [
+            { l: "Mon", v: 23 },
+            { l: "Tue", v: 31 },
+            { l: "Wed", v: 18 },
+            { l: "Thu", v: 27 },
+            { l: "Fri", v: 35 },
+          ],
+          activity: [
+            {
+              text: "23 donations awaiting staff verification",
+              time: "Ongoing",
+            },
+            {
+              text: "AB- stock at critical level – alert sent",
+              time: "45 min ago",
+            },
+          ],
+        },
+      };
+
+      function setRole(role) {
+        document
+          .querySelectorAll(".role-btn")
+          .forEach((b) =>
+            b.classList.toggle(
+              "active",
+              b.textContent.toLowerCase().trim() === role,
+            ),
+          );
+        const d = roles[role];
+        document.getElementById("dashContent").innerHTML = `
+    <div class="metrics">${d.metrics
+      .map(
+        (m) => `
+      <div class="metric">
+        <div class="metric-val">${m.val}</div>
+        <div class="metric-lbl">${m.lbl}</div>
+        ${m.trend ? `<div class="metric-trend ${m.trend.includes("-") ? "down" : ""}">${m.trend}</div>` : ""}
+      </div>`,
+      )
+      .join("")}
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Recent Requests</div>
+        ${d.requests
+          .map(
+            (r) => `<div class="request-item">
+          <div class="req-blood">${r.bg}</div>
+          <div class="req-info">
+            <div class="req-name">${r.name}</div>
+            <div class="req-detail">${r.detail}</div>
+          </div>
+          <span class="req-status s-${r.status}">${r.status.charAt(0).toUpperCase() + r.status.slice(1)}</span>
+        </div>`,
+          )
+          .join("")}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div class="card">
+          <div class="card-title">Monthly Donations</div>
+          <div class="mini-chart">${d.chartData
+            .map(
+              (b) => `
+            <div class="bar-row">
+              <span class="bar-label">${b.l}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.round((b.v / Math.max(...d.chartData.map((x) => x.v))) * 100)}%"></div></div>
+              <span class="bar-val">${b.v}</span>
+            </div>`,
+            )
+            .join("")}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Activity</div>
+          ${d.activity
+            .map(
+              (a) => `<div class="activity-item">
+            <div class="act-dot"></div>
+            <div><div class="act-text">${a.text}</div><div class="act-time">${a.time}</div></div>
+          </div>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+      }
+      setRole("admin");
+
+      // Blood type compatibility
+      const btInfo = [
+        {
+          type: "A+",
+          canGiveTo: ["A+", "AB+"],
+          canGetFrom: ["A+", "A-", "O+", "O-"],
+        },
+        {
+          type: "A-",
+          canGiveTo: ["A+", "A-", "AB+", "AB-"],
+          canGetFrom: ["A-", "O-"],
+        },
+        {
+          type: "B+",
+          canGiveTo: ["B+", "AB+"],
+          canGetFrom: ["B+", "B-", "O+", "O-"],
+        },
+        {
+          type: "B-",
+          canGiveTo: ["B+", "B-", "AB+", "AB-"],
+          canGetFrom: ["B-", "O-"],
+        },
+        {
+          type: "O+",
+          canGiveTo: ["A+", "B+", "O+", "AB+"],
+          canGetFrom: ["O+", "O-"],
+        },
+        { type: "O-", canGiveTo: ["All types"], canGetFrom: ["O-"] },
+        { type: "AB+", canGiveTo: ["AB+"], canGetFrom: ["All types"] },
+        {
+          type: "AB-",
+          canGiveTo: ["AB+", "AB-"],
+          canGetFrom: ["AB-", "A-", "B-", "O-"],
+        },
+      ];
+      document.getElementById("btGrid").innerHTML = btInfo
+        .map(
+          (b) => `
+  <div class="bt-card">
+    <div class="bt-type">${b.type}</div>
+    <div class="bt-name">${b.type} Blood Type</div>
+    <div class="bt-give" style="margin:.35rem 0">Can donate to: <span>${b.canGiveTo.join(", ")}</span></div>
+    <div class="bt-give">Can receive from: <span>${b.canGetFrom.join(", ")}</span></div>
+    <div class="compat-dots">${b.canGiveTo.map((t) => `<span class="cdot">${t}</span>`).join("")}</div>
+  </div>`,
+        )
+        .join("");
+
+      // FAQ
+      const faqs = [
+        {
+          q: "Who can donate blood?",
+          a: "Anyone aged 18–65, weighing over 50kg, in good health. You should not have donated blood in the last 56 days and should be free from infections.",
+        },
+        {
+          q: "How often can I donate blood?",
+          a: "Whole blood can be donated every 56 days (8 weeks). Platelets can be donated every 7 days, up to 24 times per year.",
+        },
+        {
+          q: "Is blood donation safe?",
+          a: "Yes, absolutely. All equipment used is sterile and single-use. The donation process is supervised by trained medical staff.",
+        },
+        {
+          q: "How long does the donation process take?",
+          a: "The actual blood draw takes 8–10 minutes. Including registration and rest time, plan for about 45–60 minutes total.",
+        },
+        {
+          q: "What blood types are most needed?",
+          a: "O- (universal donor) and AB- are always in high demand due to their rarity. O+ is needed most frequently due to its prevalence.",
+        },
+        {
+          q: "Can I donate if I have tattoos?",
+          a: "Yes, provided the tattoo was applied at a licensed facility and is at least 6 months old. Inform staff during screening.",
+        },
+      ];
+      document.getElementById("faqList").innerHTML = faqs
+        .map(
+          (f, i) => `
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFAQ(${i})">
+      <span>${f.q}</span>
+      <span class="faq-icon" id="fi${i}">+</span>
+    </div>
+    <div class="faq-a" id="fa${i}">${f.a}</div>
+  </div>`,
+        )
+        .join("");
+
+      function toggleFAQ(i) {
+        const a = document.getElementById("fa" + i),
+          ic = document.getElementById("fi" + i);
+        const open = a.classList.toggle("open");
+        ic.textContent = open ? "×" : "+";
+        ic.classList.toggle("open", open);
+      }
+
+      // Blood group select
+      function selBG(el) {
+        document
+          .querySelectorAll(".bg-opt")
+          .forEach((o) => o.classList.remove("sel"));
+        el.classList.add("sel");
+      }
+
+      // Donate submit
+      function submitDonate() {
+        const name = document.getElementById("fname").value;
+        const bg = document.querySelector(".bg-opt.sel");
+        if (!name || !bg) {
+          showToast("Please fill in your name and select a blood group.");
+          return;
+        }
+        document.getElementById("eligBox").classList.add("show");
+        document
+          .getElementById("eligBox")
+          .scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    </script>
+  </body>
+</html>
